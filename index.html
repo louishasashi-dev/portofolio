@@ -6,13 +6,16 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Louis Hasashi Halim — Executive Portfolio</title>
-  <meta name="description" content="Portofolio Louis Hasashi Halim, mahasiswa Sistem Informasi dan web developer. Proyek: aplikasi Android SWUM dan HYLIM, sistem toko Flobiz Apparel, serta website komersial." />
+  <meta name="description"
+    content="Portofolio Louis Hasashi Halim, mahasiswa Sistem Informasi dan web developer. Proyek: aplikasi Android SWUM dan HYLIM, sistem toko Flobiz Apparel, serta website komersial." />
   <link rel="canonical" href="https://louishasashi-dev.github.io/portofolio/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Louis Hasashi Halim" />
   <meta property="og:title" content="Louis Hasashi Halim — Portofolio" />
-  <meta property="og:description" content="Mahasiswa Sistem Informasi · Web Developer · Prompt Engineering. Lihat proyek aplikasi Android, sistem toko, dan website komersial." />
+  <meta property="og:description"
+    content="Mahasiswa Sistem Informasi · Web Developer · Prompt Engineering. Lihat proyek aplikasi Android, sistem toko, dan website komersial." />
+  <meta name="google-site-verification" content="Y5tQybmvnZqnFtjU1kPZoMxeBZMgPTYnp9ZvE_DjCXI" />
   <meta property="og:url" content="https://louishasashi-dev.github.io/portofolio/" />
   <meta property="og:image" content="https://louishasashi-dev.github.io/portofolio/images/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -504,28 +507,28 @@
       }
     }
 
-      @media (max-width: 767px) {
-        .masonry-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.75rem;
-        }
-
-        .masonry-item-large {
-          grid-column: span 2 / span 2;
-          aspect-ratio: 16 / 9;
-        }
-
-        .masonry-grid > .group:not(.masonry-item-large) {
-          aspect-ratio: 4 / 3;
-        }
-
-        .masonry-grid img {
-          object-fit: contain;
-          padding: 0.25rem;
-          background: #141414;
-          transform: none !important;
-        }
+    @media (max-width: 767px) {
+      .masonry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
       }
+
+      .masonry-item-large {
+        grid-column: span 2 / span 2;
+        aspect-ratio: 16 / 9;
+      }
+
+      .masonry-grid>.group:not(.masonry-item-large) {
+        aspect-ratio: 4 / 3;
+      }
+
+      .masonry-grid img {
+        object-fit: contain;
+        padding: 0.25rem;
+        background: #141414;
+        transform: none !important;
+      }
+    }
 
     /* Deck carousel */
     .deck-carousel {
@@ -547,7 +550,7 @@
       outline-offset: 8px;
     }
 
-    .deck-stage > .deck-card {
+    .deck-stage>.deck-card {
       grid-area: 1 / 1;
       transform: translateX(var(--deck-x, 0)) scale(var(--deck-scale, 1));
       opacity: var(--deck-opacity, 1);
@@ -559,26 +562,26 @@
         filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .deck-stage > .deck-card a,
-    .deck-stage > .deck-card button {
+    .deck-stage>.deck-card a,
+    .deck-stage>.deck-card button {
       pointer-events: none;
     }
 
-    .deck-stage > .deck-card[data-offset="0"] a,
-    .deck-stage > .deck-card[data-offset="0"] button {
+    .deck-stage>.deck-card[data-offset="0"] a,
+    .deck-stage>.deck-card[data-offset="0"] button {
       pointer-events: auto;
     }
 
-    .deck-stage > .deck-card[data-offset="0"] {
+    .deck-stage>.deck-card[data-offset="0"] {
       cursor: default;
     }
 
-    .deck-stage > .deck-card:not([data-offset="0"]) {
+    .deck-stage>.deck-card:not([data-offset="0"]) {
       cursor: pointer;
     }
 
-    .deck-stage > .deck-card[data-offset="3"],
-    .deck-stage > .deck-card[data-offset="-3"] {
+    .deck-stage>.deck-card[data-offset="3"],
+    .deck-stage>.deck-card[data-offset="-3"] {
       pointer-events: none;
     }
 
@@ -645,6 +648,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .img-zoom-btn,
       .img-zoom-label {
         transition: none !important;
@@ -676,6 +680,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       #img-lightbox,
       #img-lightbox .lightbox-img,
       .img-zoom-btn {
@@ -689,7 +694,7 @@
         overflow: clip;
       }
 
-      .deck-stage:not([data-deck-flip]) > .deck-card {
+      .deck-stage:not([data-deck-flip])>.deck-card {
         align-self: start;
         height: auto !important;
       }
@@ -698,7 +703,7 @@
         --deck-flip-height: 440px;
       }
 
-      .deck-stage[data-deck-flip] > .deck-card {
+      .deck-stage[data-deck-flip]>.deck-card {
         height: var(--deck-flip-height);
         padding: 0 !important;
         border: none !important;
@@ -790,7 +795,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .deck-stage > .deck-card,
+
+      .deck-stage>.deck-card,
       .deck-dot {
         transition: none;
       }
@@ -833,9 +839,8 @@
         </ul>
         <!-- Mobile Menu Toggle -->
         <div class="col-start-3 flex justify-end">
-          <button type="button" id="mobile-menu-toggle" class="text-black md:hidden"
-            aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu"
-            onclick="toggleMobileMenu()">
+          <button type="button" id="mobile-menu-toggle" class="text-black md:hidden" aria-label="Buka menu navigasi"
+            aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
             <span class="material-symbols-outlined text-3xl" aria-hidden="true">menu</span>
           </button>
         </div>
@@ -932,7 +937,9 @@
             </div>
           </div>
         </div>
-        <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 reveal" id="skills">
+        <div
+          class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 reveal"
+          id="skills">
           <!-- Productivity -->
           <div class="bg-card p-8 luxury-card-border">
             <h3 class="font-label-caps text-label-caps text-primary mb-6">
@@ -954,7 +961,8 @@
                 class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">DRAW.IO</span>
             </div>
             <p class="text-xs text-on-surface-variant opacity-70 mt-4 leading-relaxed">
-              FigCraft: alternatif Figma open-source untuk menggambar UX flow dan layout yang sulit dijelaskan lewat prompt.
+              FigCraft: alternatif Figma open-source untuk menggambar UX flow dan layout yang sulit dijelaskan lewat
+              prompt.
             </p>
           </div>
           <!-- Web Dev -->
@@ -976,7 +984,8 @@
               <span
                 class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">MYSQL</span>
               <span
-                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">TAILWIND CSS</span>
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">TAILWIND
+                CSS</span>
               <span
                 class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">BOOTSTRAP</span>
             </div>
@@ -987,84 +996,114 @@
               TOOLS
             </h3>
             <div>
-              <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">PENGEMBANGAN &amp; DEPLOY</p>
+              <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">PENGEMBANGAN
+                &amp; DEPLOY</p>
               <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB ACTIONS</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB PAGES</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">CAPACITOR</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PWA</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">INDEXEDDB</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LOCALSTORAGE</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LARAGON</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PHPMYADMIN</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">INFINITYFREE</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">EXCHANGERATE-API</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB
+                  ACTIONS</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB
+                  PAGES</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">CAPACITOR</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PWA</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">INDEXEDDB</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LOCALSTORAGE</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LARAGON</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PHPMYADMIN</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">INFINITYFREE</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">EXCHANGERATE-API</span>
               </div>
             </div>
             <div class="mt-6">
               <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">AI AGENTS</p>
               <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">OPENCODE</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">ANTIGRAVITY CLI</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GEMINI CLI</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">QWEN CODE</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">OPENCODE</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">ANTIGRAVITY
+                  CLI</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GEMINI
+                  CLI</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">QWEN
+                  CODE</span>
               </div>
             </div>
             <div class="mt-6">
               <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">AI LLM</p>
               <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CLAUDE</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CHATGPT</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">DEEPSEEK</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GEMINI</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CLAUDE</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CHATGPT</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">DEEPSEEK</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GEMINI</span>
               </div>
               <p class="text-xs text-on-surface-variant opacity-70 mt-3 leading-relaxed">
-                Dipakai merancang prompt sebelum dijalankan di AI agents. Claude untuk proyek kompleks, ChatGPT untuk proyek menengah, DeepSeek untuk proyek kecil, Gemini untuk riset informasi, logo, dan aset gambar web.
+                Dipakai merancang prompt sebelum dijalankan di AI agents. Claude untuk proyek kompleks, ChatGPT untuk
+                proyek menengah, DeepSeek untuk proyek kecil, Gemini untuk riset informasi, logo, dan aset gambar web.
               </p>
             </div>
             <div class="mt-6">
               <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">AI DESAIN</p>
               <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CANVA AI</span>
-                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GOOGLE STITCH</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CANVA
+                  AI</span>
+                <span
+                  class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GOOGLE
+                  STITCH</span>
               </div>
             </div>
           </div>
         </div>
         <!-- Education Timeline -->
         <div class="lg:col-start-1 lg:col-span-5 lg:row-start-2 reveal pt-0 mt-0">
-            <h2 class="font-headline-md text-headline-md text-on-surface mb-12">
-              Pendidikan
-            </h2>
-            <div class="space-y-12">
-              <div class="relative pl-10 border-l-2 border-primary/20">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-background">
-                </div>
-                <p class="font-label-caps text-label-caps text-primary mb-2">
-                  2024 — Sekarang
-                </p>
-                <h3 class="font-headline-md text-headline-md text-on-surface">
-                  S1 Sistem Informasi
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Institut Teknologi dan Bisnis Bina Sarana Global
-                </p>
+          <h2 class="font-headline-md text-headline-md text-on-surface mb-12">
+            Pendidikan
+          </h2>
+          <div class="space-y-12">
+            <div class="relative pl-10 border-l-2 border-primary/20">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-background">
               </div>
-              <div class="relative pl-10 border-l-2 border-primary/20">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white/20 border-4 border-background">
-                </div>
-                <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">
-                  2021 — 2024
-                </p>
-                <h3 class="font-headline-md text-headline-md text-on-surface">
-                  SMK Administrasi Perkantoran
-                </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  SMKS Teknologi Pilar Bangsa
-                </p>
-              </div>
+              <p class="font-label-caps text-label-caps text-primary mb-2">
+                2024 — Sekarang
+              </p>
+              <h3 class="font-headline-md text-headline-md text-on-surface">
+                S1 Sistem Informasi
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Institut Teknologi dan Bisnis Bina Sarana Global
+              </p>
             </div>
+            <div class="relative pl-10 border-l-2 border-primary/20">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white/20 border-4 border-background">
+              </div>
+              <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">
+                2021 — 2024
+              </p>
+              <h3 class="font-headline-md text-headline-md text-on-surface">
+                SMK Administrasi Perkantoran
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                SMKS Teknologi Pilar Bangsa
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1141,300 +1180,367 @@
           <!-- Project: SWUM -->
           <div
             class="deck-card flex flex-col lg:flex-row items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar aplikasi Android SWUM di HP" src="images/proyek/Screenshot_swum.jpg" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_swum.jpg" data-zoom-alt="SWUM" aria-label="Perbesar gambar SWUM">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    alt="Tangkapan layar aplikasi Android SWUM di HP" src="images/proyek/Screenshot_swum.jpg"
+                    loading="lazy" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_swum.jpg"
+                    data-zoom-alt="SWUM" aria-label="Perbesar gambar SWUM">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">SWUM</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">SWUM</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
-              </div>
-            </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:flex w-full lg:w-1/2 justify-center group">
-            <div class="relative w-full max-w-[200px] md:max-w-[220px] h-[240px] md:h-[380px] luxury-card-border overflow-hidden rounded-xl">
-              <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                style="-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);"
-                alt="Tangkapan layar aplikasi Android SWUM di HP"
-                src="images/proyek/Screenshot_swum.jpg" data-zoom-desktop="SWUM" loading="lazy" />
-              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_swum.jpg" data-zoom-alt="SWUM" aria-label="Perbesar gambar SWUM">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-              </button>
-            </div>
-          </div>
-          <div class="w-full lg:w-1/2">
-            <div class="flex items-center gap-4 mb-3 md:mb-4">
-              <img class="w-12 h-12 rounded-2xl" alt="Ikon aplikasi SWUM" src="images/proyek/swum-icon.png"
-                loading="lazy" />
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">ANDROID</span>
-                <span
-                  class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">CAPACITOR</span>
-                <span
-                  class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">OFFLINE</span>
-              </div>
-            </div>
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-1">
-              SWUM
-            </h3>
-            <p class="font-label-caps text-label-caps text-primary mb-3 md:mb-4">
-              Save with u money
-            </p>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Aplikasi Android untuk menjaga pengeluaran harian tetap dalam
-              batas. Anggaran harian direset otomatis tiap 24 jam, dilengkapi
-              riwayat tantangan yang berhasil atau gagal. Data tersimpan lokal,
-              bisa offline, dan bisa disimpan atau dimuat lewat file JSON.
-            </p>
-            <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Anggaran harian</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Batas pengeluaran</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Riwayat tantangan</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Save/Load JSON</span>
-            </div>
-            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://github.com/louishasashi-dev/survive-with-u-money-app/releases/latest/download/swum.apk"
-              target="_blank" rel="noopener noreferrer">
-              DOWNLOAD APK
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="text-xs text-on-surface-variant opacity-70 mt-2 md:mt-3">
-              Aktifkan 'Instal dari sumber tidak dikenal' di Android untuk memasang APK.
-            </p>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
-          </div>
-            </div>
-          </div>
-        </div>
-        <!-- Project: HYLIM (Flipped) -->
-        <div
-          class="deck-card flex flex-col lg:flex-row-reverse items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar aplikasi Android HYLIM di HP" src="images/proyek/Screenshot_hylim.jpg" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_hylim.jpg" data-zoom-alt="HYLIM" aria-label="Perbesar gambar HYLIM">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
-              </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">HYLIM</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
-              </div>
-            </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:flex w-full lg:w-1/2 justify-center group">
-            <div class="relative w-full max-w-[200px] md:max-w-[220px] h-[240px] md:h-[380px] luxury-card-border overflow-hidden rounded-xl">
-              <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                style="-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);"
-                alt="Tangkapan layar aplikasi Android HYLIM di HP"
-                src="images/proyek/Screenshot_hylim.jpg" data-zoom-desktop="HYLIM" loading="lazy" />
-              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_hylim.jpg" data-zoom-alt="HYLIM" aria-label="Perbesar gambar HYLIM">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-              </button>
-            </div>
-          </div>
-          <div class="w-full lg:w-1/2">
-            <div class="flex items-center gap-4 mb-3 md:mb-4">
-              <img class="w-12 h-12 rounded-2xl" alt="Ikon aplikasi HYLIM" src="images/proyek/hylim-icon.png"
-                loading="lazy" />
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">ANDROID</span>
-                <span
-                  class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">CAPACITOR</span>
-                <span
-                  class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">OFFLINE</span>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:flex w-full lg:w-1/2 justify-center group">
+                  <div
+                    class="relative w-full max-w-[200px] md:max-w-[220px] h-[240px] md:h-[380px] luxury-card-border overflow-hidden rounded-xl">
+                    <img
+                      class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      style="-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);"
+                      alt="Tangkapan layar aplikasi Android SWUM di HP" src="images/proyek/Screenshot_swum.jpg"
+                      data-zoom-desktop="SWUM" loading="lazy" />
+                    <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_swum.jpg"
+                      data-zoom-alt="SWUM" aria-label="Perbesar gambar SWUM">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg><span
+                        class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="w-full lg:w-1/2">
+                  <div class="flex items-center gap-4 mb-3 md:mb-4">
+                    <img class="w-12 h-12 rounded-2xl" alt="Ikon aplikasi SWUM" src="images/proyek/swum-icon.png"
+                      loading="lazy" />
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">ANDROID</span>
+                      <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">CAPACITOR</span>
+                      <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">OFFLINE</span>
+                    </div>
+                  </div>
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-1">
+                    SWUM
+                  </h3>
+                  <p class="font-label-caps text-label-caps text-primary mb-3 md:mb-4">
+                    Save with u money
+                  </p>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Aplikasi Android untuk menjaga pengeluaran harian tetap dalam
+                    batas. Anggaran harian direset otomatis tiap 24 jam, dilengkapi
+                    riwayat tantangan yang berhasil atau gagal. Data tersimpan lokal,
+                    bisa offline, dan bisa disimpan atau dimuat lewat file JSON.
+                  </p>
+                  <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
+                    <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Anggaran
+                      harian</span>
+                    <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Batas
+                      pengeluaran</span>
+                    <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Riwayat
+                      tantangan</span>
+                    <span
+                      class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Save/Load
+                      JSON</span>
+                  </div>
+                  <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://github.com/louishasashi-dev/survive-with-u-money-app/releases/latest/download/swum.apk"
+                    target="_blank" rel="noopener noreferrer">
+                    DOWNLOAD APK
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 md:mt-3">
+                    Aktifkan 'Instal dari sumber tidak dikenal' di Android untuk memasang APK.
+                  </p>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
               </div>
             </div>
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-1">
-              HYLIM
-            </h3>
-            <p class="font-label-caps text-label-caps text-primary mb-3 md:mb-4">
-              Help your life in money
-            </p>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Aplikasi Android pengelola keuangan pribadi yang lengkap, dari
-              transaksi, tabungan, dan hutang/piutang sampai simulasi alokasi.
-              Total aset bisa diekspor sebagai gambar dan laporan sebagai PDF.
-              Data tersimpan lokal dan bisa dipakai offline.
-            </p>
-            <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Transaksi</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Tabungan</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Hutang/Piutang</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Laporan (PDF)</span>
-            </div>
-            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://github.com/louishasashi-dev/moneymanagement-capacitor/releases/latest/download/hylim.apk"
-              target="_blank" rel="noopener noreferrer">
-              DOWNLOAD APK
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="text-xs text-on-surface-variant opacity-70 mt-2 md:mt-3">
-              Aktifkan 'Instal dari sumber tidak dikenal' di Android untuk memasang APK.
-            </p>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
           </div>
-            </div>
-          </div>
-        </div>
-        <!-- Project: Flobiz Apparel -->
-        <div
-          class="deck-card flex flex-col lg:flex-row items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar katalog toko Flobiz Apparel" src="images/proyek/personal-project/flobiz-katalog.jpeg" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-alt="Flobiz Apparel" aria-label="Perbesar gambar Flobiz Apparel">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
+          <!-- Project: HYLIM (Flipped) -->
+          <div
+            class="deck-card flex flex-col lg:flex-row-reverse items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    alt="Tangkapan layar aplikasi Android HYLIM di HP" src="images/proyek/Screenshot_hylim.jpg"
+                    loading="lazy" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_hylim.jpg"
+                    data-zoom-alt="HYLIM" aria-label="Perbesar gambar HYLIM">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">HYLIM</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Flobiz Apparel</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
-              </div>
-            </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:block w-full lg:w-1/2 luxury-card-border overflow-hidden group">
-            <div class="aspect-[2/1] md:aspect-video bg-surface-container relative">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                alt="Tangkapan layar katalog toko Flobiz Apparel"
-                src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-desktop="Flobiz Apparel" loading="lazy" />
-              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-alt="Flobiz Apparel" aria-label="Perbesar gambar Flobiz Apparel">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-              </button>
-            </div>
-          </div>
-          <div class="w-full lg:w-1/2">
-            <div class="flex flex-wrap gap-2 mb-3 md:mb-4">
-              <span
-                class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">PHP</span>
-              <span
-                class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">CODEIGNITER</span>
-              <span
-                class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">MYSQL</span>
-              <span
-                class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">MINI ERP</span>
-            </div>
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
-              Flobiz Apparel
-            </h3>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Mini ERP untuk toko pakaian pria yang menyatukan etalase online
-              dan operasional toko dalam satu sistem. Pelanggan bisa belanja
-              dengan ongkir per wilayah dan poin member, sementara tim toko
-              mengelola kasir, stok gudang, retur dan refund, hingga laporan
-              lewat panel dengan peran admin, manajer, kasir, dan gudang.
-              Dibangun dengan CodeIgniter 3 dan MySQL.
-            </p>
-            <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Katalog online</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Kasir</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Stok gudang</span>
-              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Laporan</span>
-            </div>
-            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://flobiz-apparel.gt.tc/" target="_blank" rel="noopener noreferrer">
-              VIEW
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
-          </div>
-            </div>
-          </div>
-        </div>
-        <!-- Project 2: OmniConverter (Flipped) -->
-        <div
-          class="deck-card flex flex-col lg:flex-row-reverse items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar antarmuka konverter mata uang real-time OmniConverter yang menampilkan kurs USD ke IDR dari ExchangeRate-API" src="images/proyek/omniconverter.png" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/omniconverter.png" data-zoom-alt="OmniConverter" aria-label="Perbesar gambar OmniConverter">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
-              </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">OmniConverter</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:flex w-full lg:w-1/2 justify-center group">
+                  <div
+                    class="relative w-full max-w-[200px] md:max-w-[220px] h-[240px] md:h-[380px] luxury-card-border overflow-hidden rounded-xl">
+                    <img
+                      class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      style="-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);"
+                      alt="Tangkapan layar aplikasi Android HYLIM di HP" src="images/proyek/Screenshot_hylim.jpg"
+                      data-zoom-desktop="HYLIM" loading="lazy" />
+                    <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_hylim.jpg"
+                      data-zoom-alt="HYLIM" aria-label="Perbesar gambar HYLIM">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg><span
+                        class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="w-full lg:w-1/2">
+                  <div class="flex items-center gap-4 mb-3 md:mb-4">
+                    <img class="w-12 h-12 rounded-2xl" alt="Ikon aplikasi HYLIM" src="images/proyek/hylim-icon.png"
+                      loading="lazy" />
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">ANDROID</span>
+                      <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">CAPACITOR</span>
+                      <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">OFFLINE</span>
+                    </div>
+                  </div>
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-1">
+                    HYLIM
+                  </h3>
+                  <p class="font-label-caps text-label-caps text-primary mb-3 md:mb-4">
+                    Help your life in money
+                  </p>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Aplikasi Android pengelola keuangan pribadi yang lengkap, dari
+                    transaksi, tabungan, dan hutang/piutang sampai simulasi alokasi.
+                    Total aset bisa diekspor sebagai gambar dan laporan sebagai PDF.
+                    Data tersimpan lokal dan bisa dipakai offline.
+                  </p>
+                  <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
+                    <span
+                      class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Transaksi</span>
+                    <span
+                      class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Tabungan</span>
+                    <span
+                      class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Hutang/Piutang</span>
+                    <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Laporan
+                      (PDF)</span>
+                  </div>
+                  <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://github.com/louishasashi-dev/moneymanagement-capacitor/releases/latest/download/hylim.apk"
+                    target="_blank" rel="noopener noreferrer">
+                    DOWNLOAD APK
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 md:mt-3">
+                    Aktifkan 'Instal dari sumber tidak dikenal' di Android untuk memasang APK.
+                  </p>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
               </div>
             </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:block w-full lg:w-1/2 luxury-card-border overflow-hidden group">
-            <div class="aspect-[2/1] md:aspect-video bg-surface-container relative">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                alt="Tangkapan layar antarmuka konverter mata uang real-time OmniConverter yang menampilkan kurs USD ke IDR dari ExchangeRate-API"
-                src="images/proyek/omniconverter.png" data-zoom-desktop="OmniConverter" />
-              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/omniconverter.png" data-zoom-alt="OmniConverter" aria-label="Perbesar gambar OmniConverter">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-              </button>
+          </div>
+          <!-- Project: Flobiz Apparel -->
+          <div
+            class="deck-card flex flex-col lg:flex-row items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    alt="Tangkapan layar katalog toko Flobiz Apparel"
+                    src="images/proyek/personal-project/flobiz-katalog.jpeg" loading="lazy" />
+                  <button type="button" class="img-zoom-btn"
+                    data-zoom-src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-alt="Flobiz Apparel"
+                    aria-label="Perbesar gambar Flobiz Apparel">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Flobiz Apparel</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
+              </div>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:block w-full lg:w-1/2 luxury-card-border overflow-hidden group">
+                  <div class="aspect-[2/1] md:aspect-video bg-surface-container relative">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      alt="Tangkapan layar katalog toko Flobiz Apparel"
+                      src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-desktop="Flobiz Apparel"
+                      loading="lazy" />
+                    <button type="button" class="img-zoom-btn"
+                      data-zoom-src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-alt="Flobiz Apparel"
+                      aria-label="Perbesar gambar Flobiz Apparel">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg><span
+                        class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="w-full lg:w-1/2">
+                  <div class="flex flex-wrap gap-2 mb-3 md:mb-4">
+                    <span
+                      class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">PHP</span>
+                    <span
+                      class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">CODEIGNITER</span>
+                    <span
+                      class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">MYSQL</span>
+                    <span
+                      class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">MINI
+                      ERP</span>
+                  </div>
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
+                    Flobiz Apparel
+                  </h3>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Mini ERP untuk toko pakaian pria yang menyatukan etalase online
+                    dan operasional toko dalam satu sistem. Pelanggan bisa belanja
+                    dengan ongkir per wilayah dan poin member, sementara tim toko
+                    mengelola kasir, stok gudang, retur dan refund, hingga laporan
+                    lewat panel dengan peran admin, manajer, kasir, dan gudang.
+                    Dibangun dengan CodeIgniter 3 dan MySQL.
+                  </p>
+                  <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
+                    <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Katalog
+                      online</span>
+                    <span
+                      class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Kasir</span>
+                    <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Stok
+                      gudang</span>
+                    <span
+                      class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Laporan</span>
+                  </div>
+                  <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://flobiz-apparel.gt.tc/" target="_blank" rel="noopener noreferrer">
+                    VIEW
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="w-full lg:w-1/2">
-            <div class="flex gap-2 mb-3 md:mb-4">
-              <span
-                class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">API</span>
-              <span
-                class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">JS</span>
+          <!-- Project 2: OmniConverter (Flipped) -->
+          <div
+            class="deck-card flex flex-col lg:flex-row-reverse items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    alt="Tangkapan layar antarmuka konverter mata uang real-time OmniConverter yang menampilkan kurs USD ke IDR dari ExchangeRate-API"
+                    src="images/proyek/omniconverter.png" loading="lazy" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/omniconverter.png"
+                    data-zoom-alt="OmniConverter" aria-label="Perbesar gambar OmniConverter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">OmniConverter</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
+              </div>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:block w-full lg:w-1/2 luxury-card-border overflow-hidden group">
+                  <div class="aspect-[2/1] md:aspect-video bg-surface-container relative">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      alt="Tangkapan layar antarmuka konverter mata uang real-time OmniConverter yang menampilkan kurs USD ke IDR dari ExchangeRate-API"
+                      src="images/proyek/omniconverter.png" data-zoom-desktop="OmniConverter" />
+                    <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/omniconverter.png"
+                      data-zoom-alt="OmniConverter" aria-label="Perbesar gambar OmniConverter">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg><span
+                        class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="w-full lg:w-1/2">
+                  <div class="flex gap-2 mb-3 md:mb-4">
+                    <span
+                      class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">API</span>
+                    <span
+                      class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">JS</span>
+                  </div>
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
+                    OmniConverter
+                  </h3>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Konverter mata uang real-time dengan desain neon futuristik.
+                    Menggunakan data kurs live dari ExchangeRate-API untuk
+                    memberikan akurasi transaksi global yang instan.
+                  </p>
+                  <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://louishasashi-dev.github.io/OmniConverter/" target="_blank">
+                    VIEW
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
+              </div>
             </div>
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
-              OmniConverter
-            </h3>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Konverter mata uang real-time dengan desain neon futuristik.
-              Menggunakan data kurs live dari ExchangeRate-API untuk
-              memberikan akurasi transaksi global yang instan.
-            </p>
-            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://louishasashi-dev.github.io/OmniConverter/" target="_blank">
-              VIEW
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
           </div>
-            </div>
-          </div>
-        </div>
         </div>
         <div class="mt-4 md:mt-8 flex items-center justify-center gap-6">
-          <button type="button"
-            class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+          <button type="button" class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-prev aria-label="Proyek sebelumnya">
             <span class="material-symbols-outlined text-3xl">arrow_back</span>
           </button>
           <div class="flex items-center gap-2" data-deck-dots></div>
-          <button type="button"
-            class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+          <button type="button" class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-next aria-label="Proyek berikutnya">
             <span class="material-symbols-outlined text-3xl">arrow_forward</span>
           </button>
@@ -1516,14 +1622,12 @@
           </div>
         </div>
         <div class="mt-8 flex items-center justify-center gap-6">
-          <button type="button"
-            class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+          <button type="button" class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-prev aria-label="Proyek sebelumnya">
             <span class="material-symbols-outlined text-3xl">arrow_back</span>
           </button>
           <div class="flex items-center gap-2" data-deck-dots></div>
-          <button type="button"
-            class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+          <button type="button" class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-next aria-label="Proyek berikutnya">
             <span class="material-symbols-outlined text-3xl">arrow_forward</span>
           </button>
@@ -1539,172 +1643,217 @@
         aria-label="Proyek komersial">
         <div class="deck-stage" data-deck-stage data-deck-flip tabindex="0" aria-label="Proyek komersial">
           <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/andrastore16.png" data-zoom-alt="Andrastore16" aria-label="Perbesar gambar Andrastore16">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview" loading="lazy" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/andrastore16.png"
+                    data-zoom-alt="Andrastore16" aria-label="Perbesar gambar Andrastore16">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Andrastore16</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Andrastore16</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
-              </div>
-            </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
-            <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview" data-zoom-desktop="Andrastore16" />
-            <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/andrastore16.png" data-zoom-alt="Andrastore16" aria-label="Perbesar gambar Andrastore16">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
-              Andrastore16
-            </h3>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Membangun landing page promosi dan katalog produk untuk meningkatkan kepercayaan calon pelanggan.
-              Dilengkapi dengan integrasi Google Maps secara real-time (termasuk sinkronisasi waktu ulasan via
-              JavaScript), galeri hasil kerja, serta tombol CTA langsung ke WhatsApp, Instagram, Facebook, dan TikTok.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">Vanilla JS</span>
-            </div>
-            <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://andrastore16.gt.tc/" target="_blank" rel="noopener noreferrer">
-              View Project
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
-          </div>
-            </div>
-          </div>
-        </article>
-        <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/garasiaqiqah.png" data-zoom-alt="Garasi Aqiqah" aria-label="Perbesar gambar Garasi Aqiqah">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
-              </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Garasi Aqiqah</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
+                  <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview"
+                    data-zoom-desktop="Andrastore16" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/andrastore16.png"
+                    data-zoom-alt="Andrastore16" aria-label="Perbesar gambar Andrastore16">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
+                    Andrastore16
+                  </h3>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Membangun landing page promosi dan katalog produk untuk meningkatkan kepercayaan calon pelanggan.
+                    Dilengkapi dengan integrasi Google Maps secara real-time (termasuk sinkronisasi waktu ulasan via
+                    JavaScript), galeri hasil kerja, serta tombol CTA langsung ke WhatsApp, Instagram, Facebook, dan
+                    TikTok.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">Vanilla JS</span>
+                  </div>
+                  <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://andrastore16.gt.tc/" target="_blank" rel="noopener noreferrer">
+                    View Project
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
               </div>
             </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
-            <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview" data-zoom-desktop="Garasi Aqiqah" />
-            <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/garasiaqiqah.png" data-zoom-alt="Garasi Aqiqah" aria-label="Perbesar gambar Garasi Aqiqah">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
-              Garasi Aqiqah
-            </h3>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Melakukan redesign total website lama dari WordPress ke custom code yang lebih ringan dan cepat. Berfokus
-              pada penyajian informasi yang autentik dan transparan, dilengkapi dengan dokumentasi YouTube, integrasi
-              ulasan Google Maps (dengan logika sinkronisasi waktu via JavaScript), dan direct-link ke setiap ulasan
-              pelanggan.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">Vanilla JS</span>
-              <span class="tech-badge">External Libraries</span>
-            </div>
-            <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://www.garasiaqiqah.com/" target="_blank" rel="noopener noreferrer">
-              View Project
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
-          </div>
-            </div>
-          </div>
-        </article>
-        <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
-          <div class="deck-flip-inner md:contents">
-            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
-              <div class="relative">
-                <img class="w-full h-[260px] object-cover object-top rounded" src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview" loading="lazy" />
-                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" data-zoom-alt="Naura Aqiqah &amp; Catering" aria-label="Perbesar gambar Naura Aqiqah &amp; Catering">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-                </button>
+          </article>
+          <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview"
+                    loading="lazy" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/garasiaqiqah.png"
+                    data-zoom-alt="Garasi Aqiqah" aria-label="Perbesar gambar Garasi Aqiqah">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Garasi Aqiqah</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Naura Aqiqah &amp; Catering</p>
-                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-sm">touch_app</span>
-                  Sentuh untuk melihat detail
-                </p>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
+                  <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview"
+                    data-zoom-desktop="Garasi Aqiqah" />
+                  <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/garasiaqiqah.png"
+                    data-zoom-alt="Garasi Aqiqah" aria-label="Perbesar gambar Garasi Aqiqah">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
+                    Garasi Aqiqah
+                  </h3>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Melakukan redesign total website lama dari WordPress ke custom code yang lebih ringan dan cepat.
+                    Berfokus
+                    pada penyajian informasi yang autentik dan transparan, dilengkapi dengan dokumentasi YouTube,
+                    integrasi
+                    ulasan Google Maps (dengan logika sinkronisasi waktu via JavaScript), dan direct-link ke setiap
+                    ulasan
+                    pelanggan.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">Vanilla JS</span>
+                    <span class="tech-badge">External Libraries</span>
+                  </div>
+                  <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://www.garasiaqiqah.com/" target="_blank" rel="noopener noreferrer">
+                    View Project
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
               </div>
             </div>
-            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
-          <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
-            <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview" data-zoom-desktop="Naura Aqiqah &amp; Catering" />
-            <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" data-zoom-alt="Naura Aqiqah &amp; Catering" aria-label="Perbesar gambar Naura Aqiqah &amp; Catering">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
-            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
-              Naura Aqiqah &amp; Catering
-            </h3>
-            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
-              Redesign dan rebuild website dari WordPress yang berat menjadi landing page statis yang ringan dan cepat,
-              dengan informasi terbaru dari owner. Dibangun dengan pendekatan yang sama seperti Garasi Aqiqah.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">Vanilla JS</span>
+          </article>
+          <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
+            <div class="deck-flip-inner md:contents">
+              <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="relative">
+                  <img class="w-full h-[260px] object-cover object-top rounded"
+                    src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview"
+                    loading="lazy" />
+                  <button type="button" class="img-zoom-btn"
+                    data-zoom-src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg"
+                    data-zoom-alt="Naura Aqiqah &amp; Catering"
+                    aria-label="Perbesar gambar Naura Aqiqah &amp; Catering">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Naura Aqiqah &amp; Catering</p>
+                  <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk melihat detail
+                  </p>
+                </div>
+              </div>
+              <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+                <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
+                  <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview"
+                    data-zoom-desktop="Naura Aqiqah &amp; Catering" />
+                  <button type="button" class="img-zoom-btn"
+                    data-zoom-src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg"
+                    data-zoom-alt="Naura Aqiqah &amp; Catering"
+                    aria-label="Perbesar gambar Naura Aqiqah &amp; Catering">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg><span
+                      class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                  </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
+                  <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
+                    Naura Aqiqah &amp; Catering
+                  </h3>
+                  <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
+                    Redesign dan rebuild website dari WordPress yang berat menjadi landing page statis yang ringan dan
+                    cepat,
+                    dengan informasi terbaru dari owner. Dibangun dengan pendekatan yang sama seperti Garasi Aqiqah.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">Vanilla JS</span>
+                  </div>
+                  <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+                    href="https://nauraaqiqah.com/" target="_blank" rel="noopener noreferrer">
+                    View Project
+                    <span class="material-symbols-outlined">north_east</span>
+                  </a>
+                  <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">touch_app</span>
+                    Sentuh untuk kembali
+                  </p>
+                </div>
+              </div>
             </div>
-            <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
-              href="https://nauraaqiqah.com/" target="_blank" rel="noopener noreferrer">
-              View Project
-              <span class="material-symbols-outlined">north_east</span>
-            </a>
-            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm">touch_app</span>
-              Sentuh untuk kembali
-            </p>
-          </div>
-            </div>
-          </div>
-        </article>
+          </article>
         </div>
         <div class="mt-4 md:mt-8 flex items-center justify-center gap-6">
-          <button type="button"
-            class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+          <button type="button" class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-prev aria-label="Proyek sebelumnya">
             <span class="material-symbols-outlined text-3xl">arrow_back</span>
           </button>
           <div class="flex items-center gap-2" data-deck-dots></div>
-          <button type="button"
-            class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+          <button type="button" class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-next aria-label="Proyek berikutnya">
             <span class="material-symbols-outlined text-3xl">arrow_forward</span>
           </button>
@@ -1719,9 +1868,8 @@
       </h2>
       <div class="masonry-grid reveal">
         <!-- Large Highlight -->
-        <div class="masonry-item-large group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/2.jpg"
+        <div class="masonry-item-large group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button"
+          tabindex="0" aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/2.jpg"
           data-zoom-alt="Sertifikat Praktek Kerja Lapangan dari Puskesmas Mauk Kabupaten Tangerang untuk Louis Hasashi Halim periode September hingga November 2022 dengan nilai Amat Baik">
           <img class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
             alt="Sertifikat Praktek Kerja Lapangan dari Puskesmas Mauk Kabupaten Tangerang untuk Louis Hasashi Halim periode September hingga November 2022 dengan nilai Amat Baik"
@@ -1733,49 +1881,43 @@
           </div>
         </div>
         <!-- Small items -->
-        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/1.jpg"
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button" tabindex="0"
+          aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/1.jpg"
           data-zoom-alt="Piagam Penghargaan Juara Ke-3 Jurusan AKL Semester Ganjil 2021/2022 dari SMK Teknologi Pilar Bangsa untuk Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Piagam Penghargaan Juara Ke-3 Jurusan AKL Semester Ganjil 2021/2022 dari SMK Teknologi Pilar Bangsa untuk Louis Hasashi Halim"
             src="images/sertifikat/1.jpg" />
         </div>
-        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/3.jpg"
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button" tabindex="0"
+          aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/3.jpg"
           data-zoom-alt="Sertifikat dan Daftar Nilai Prakerin Tahun Pelajaran 2022/2023 di UPT Puskesmas Mauk dari SMK Teknologi Pilar Bangsa Sepatan untuk Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat dan Daftar Nilai Prakerin Tahun Pelajaran 2022/2023 di UPT Puskesmas Mauk dari SMK Teknologi Pilar Bangsa Sepatan untuk Louis Hasashi Halim"
             src="images/sertifikat/3.jpg" />
         </div>
-        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/4.jpg"
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button" tabindex="0"
+          aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/4.jpg"
           data-zoom-alt="Sertifikat Seminar Character Building Six Value Global dari Global Institute tanggal 26 Juli 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat Seminar Character Building Six Value Global dari Global Institute tanggal 26 Juli 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/4.jpg" />
         </div>
-        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/5.jpg"
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button" tabindex="0"
+          aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/5.jpg"
           data-zoom-alt="Sertifikat Seminar Basic Public Speaking dari Global Institute tanggal 27 Juli 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat Seminar Basic Public Speaking dari Global Institute tanggal 27 Juli 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/5.jpg" />
         </div>
-        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/6.jpg"
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button" tabindex="0"
+          aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/6.jpg"
           data-zoom-alt="Sertifikat Seminar Sharing Experience Career Industri dari Global Institute tanggal 14 Agustus 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat Seminar Sharing Experience Career Industri dari Global Institute tanggal 14 Agustus 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/6.jpg" />
         </div>
-        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
-          role="button" tabindex="0" aria-label="Perbesar sertifikat"
-          data-zoom-src="images/sertifikat/LOUIS%20HASASHI%20HALIM.png"
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in" role="button" tabindex="0"
+          aria-label="Perbesar sertifikat" data-zoom-src="images/sertifikat/LOUIS%20HASASHI%20HALIM.png"
           data-zoom-alt="Sertifikat peserta PKKMB 2024 Institut Teknologi dan Bisnis Bina Sarana Global tanggal 7-8 September 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat peserta PKKMB 2024 Institut Teknologi dan Bisnis Bina Sarana Global tanggal 7-8 September 2024 atas nama Louis Hasashi Halim"
