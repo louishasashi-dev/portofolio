@@ -18,6 +18,37 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Portofolio digital Louis Hasashi Halim dengan logo LH" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://louishasashi-dev.github.io/portofolio/#website",
+        "url": "https://louishasashi-dev.github.io/portofolio/",
+        "name": "Louis Hasashi Halim — Portofolio",
+        "inLanguage": "id"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://louishasashi-dev.github.io/portofolio/#person",
+        "name": "Louis Hasashi Halim",
+        "url": "https://louishasashi-dev.github.io/portofolio/",
+        "image": "https://louishasashi-dev.github.io/portofolio/images/fotoaing.png",
+        "jobTitle": "Web Developer",
+        "description": "Mahasiswa Sistem Informasi, web developer, dan prompt engineering.",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Institut Teknologi dan Bisnis Bina Sarana Global" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Tangerang", "addressRegion": "Banten", "addressCountry": "ID" },
+        "knowsAbout": ["Web Development", "PHP", "CodeIgniter", "JavaScript", "Prompt Engineering", "Capacitor"],
+        "sameAs": [
+          "https://github.com/louishasashi-dev",
+          "https://www.youtube.com/@louisskyzhii7203",
+          "https://www.instagram.com/lhshlm9/"
+        ]
+      }
+    ]
+  }
+  </script>
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Louis Hasashi Halim — Portofolio" />
   <meta name="twitter:description" content="Mahasiswa Sistem Informasi · Web Developer · Prompt Engineering." />
@@ -316,6 +347,14 @@
     h1:not(.hero-title-massive),
     h2,
     h3 {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .deck-front-title {
+      font-family: var(--font-label);
+      font-weight: 800;
+      letter-spacing: 0.08em;
       overflow-wrap: break-word;
       word-wrap: break-word;
     }
@@ -1005,9 +1044,9 @@
                 <p class="font-label-caps text-label-caps text-primary mb-2">
                   2024 — Sekarang
                 </p>
-                <h4 class="font-headline-md text-headline-md text-on-surface">
+                <h3 class="font-headline-md text-headline-md text-on-surface">
                   S1 Sistem Informasi
-                </h4>
+                </h3>
                 <p class="font-body-md text-body-md text-on-surface-variant">
                   Institut Teknologi dan Bisnis Bina Sarana Global
                 </p>
@@ -1018,9 +1057,9 @@
                 <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">
                   2021 — 2024
                 </p>
-                <h4 class="font-headline-md text-headline-md text-on-surface">
+                <h3 class="font-headline-md text-headline-md text-on-surface">
                   SMK Administrasi Perkantoran
-                </h4>
+                </h3>
                 <p class="font-body-md text-body-md text-on-surface-variant">
                   SMKS Teknologi Pilar Bangsa
                 </p>
@@ -1111,7 +1150,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">SWUM</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">SWUM</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
@@ -1190,7 +1229,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">HYLIM</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">HYLIM</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
@@ -1269,7 +1308,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">Flobiz Apparel</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Flobiz Apparel</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
@@ -1340,7 +1379,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">OmniConverter</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">OmniConverter</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
@@ -1509,7 +1548,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">Andrastore16</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Andrastore16</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
@@ -1561,7 +1600,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">Garasi Aqiqah</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Garasi Aqiqah</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
@@ -1615,7 +1654,7 @@
                 </button>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-on-surface mt-3">Naura Aqiqah &amp; Catering</h3>
+                <p class="text-xl font-bold text-on-surface mt-3 deck-front-title">Naura Aqiqah &amp; Catering</p>
                 <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-sm">touch_app</span>
                   Sentuh untuk melihat detail
