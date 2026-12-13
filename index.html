@@ -445,16 +445,28 @@
       }
     }
 
-    @media (max-width: 768px) {
-      .masonry-grid {
-        grid-template-columns: 1fr;
-      }
+      @media (max-width: 767px) {
+        .masonry-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
 
-      .masonry-item-large {
-        grid-column: auto;
-        aspect-ratio: 16/9;
+        .masonry-item-large {
+          grid-column: span 2 / span 2;
+          aspect-ratio: 16 / 9;
+        }
+
+        .masonry-grid > .group:not(.masonry-item-large) {
+          aspect-ratio: 4 / 3;
+        }
+
+        .masonry-grid img {
+          object-fit: contain;
+          padding: 0.25rem;
+          background: #141414;
+          transform: none !important;
+        }
       }
-    }
 
     /* Deck carousel */
     .deck-carousel {
@@ -509,6 +521,200 @@
     .deck-stage > .deck-card[data-offset="3"],
     .deck-stage > .deck-card[data-offset="-3"] {
       pointer-events: none;
+    }
+
+    .img-zoom-btn {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      z-index: 10;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 0.625rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, gap 200ms ease;
+    }
+
+    @media (min-width: 768px) {
+      .img-zoom-btn {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 0 0.5rem;
+      }
+
+      .img-zoom-label {
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 200ms ease, opacity 200ms ease;
+      }
+
+      .img-zoom-btn:hover .img-zoom-label,
+      .img-zoom-btn:focus-visible .img-zoom-label {
+        max-width: 80px;
+        opacity: 1;
+      }
+
+      .img-zoom-btn:hover,
+      .img-zoom-btn:focus-visible {
+        gap: 0.375rem;
+        padding: 0 0.75rem;
+      }
+    }
+
+    .img-zoom-btn:hover,
+    .img-zoom-btn:focus-visible {
+      background: #dc2626;
+      border-color: #dc2626;
+      transform: scale(1.05);
+    }
+
+    .img-zoom-btn:focus-visible {
+      outline: 2px solid #dc2626;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .img-zoom-btn,
+      .img-zoom-label {
+        transition: none !important;
+      }
+
+      .img-zoom-btn:hover,
+      .img-zoom-btn:focus-visible {
+        transform: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .deck-card[data-offset="0"] img[data-zoom-desktop] {
+        cursor: zoom-in;
+      }
+    }
+
+    #img-lightbox {
+      transition: opacity 200ms ease;
+    }
+
+    #img-lightbox .lightbox-img {
+      max-width: 95vw;
+      max-height: 85vh;
+      max-height: 85dvh;
+      object-fit: contain;
+      touch-action: pinch-zoom;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #img-lightbox,
+      #img-lightbox .lightbox-img,
+      .img-zoom-btn {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .deck-stage {
+        transition: height 0.3s ease;
+        overflow: clip;
+      }
+
+      .deck-stage:not([data-deck-flip]) > .deck-card {
+        align-self: start;
+        height: auto !important;
+      }
+
+      .deck-stage[data-deck-flip] {
+        --deck-flip-height: 440px;
+      }
+
+      .deck-stage[data-deck-flip] > .deck-card {
+        height: var(--deck-flip-height);
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        perspective: 1200px;
+      }
+
+      .deck-flip-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .deck-card.is-flipped .deck-flip-inner {
+        transform: rotateY(180deg);
+      }
+
+      .deck-front,
+      .deck-back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .deck-back {
+        transform: rotateY(180deg);
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+      .deck-flip-inner {
+        transition: none;
+      }
+
+      .deck-card.is-flipped .deck-flip-inner {
+        transform: none;
+      }
+
+      .deck-back {
+        transform: none;
+        display: none;
+      }
+
+      .deck-card.is-flipped .deck-front {
+        display: none;
+      }
+
+      .deck-card.is-flipped .deck-back {
+        display: flex;
+      }
+    }
+
+    @supports not (backface-visibility: hidden) {
+      @media (max-width: 767px) {
+        .deck-card.is-flipped .deck-flip-inner {
+          transform: none;
+        }
+
+        .deck-back {
+          transform: none;
+          display: none;
+        }
+
+        .deck-card.is-flipped .deck-front {
+          display: none;
+        }
+
+        .deck-card.is-flipped .deck-back {
+          display: flex;
+        }
+      }
     }
 
     .deck-dot {
@@ -619,7 +825,7 @@
           PORTOFOLIO DIGITAL
         </p>
         <p class="max-w-2xl font-headline-md font-extrabold text-sm leading-relaxed text-zinc-200 sm:text-base">
-          Mahasiswa Sistem Informasi · Web Developer · Admin Enthusiast
+          Mahasiswa Sistem Informasi · Web Developer · Prompt Engineering
         </p>
         <div class="mt-4 flex flex-col justify-center gap-4 sm:flex-row">
           <a class="px-8 py-4 bg-primary border border-primary text-on-primary font-label-caps text-label-caps text-center hover:bg-red-700 hover:border-red-700 transition-all duration-300"
@@ -631,8 +837,8 @@
     </section>
     <!-- About Section -->
     <section class="py-section-gap-mobile md:py-section-gap-desktop border-t border-white/5" id="about">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
-        <div class="lg:col-span-5 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-12 lg:gap-x-24 lg:gap-y-12 items-start">
+        <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 reveal">
           <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8">
             Tentang
           </h2>
@@ -667,7 +873,7 @@
             </div>
           </div>
         </div>
-        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8 reveal" id="skills">
+        <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 reveal" id="skills">
           <!-- Productivity -->
           <div class="bg-card p-8 luxury-card-border">
             <h3 class="font-label-caps text-label-caps text-primary mb-6">
@@ -683,7 +889,14 @@
               <span
                 class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">MICROSOFT
                 POWERPOINT</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">FIGCRAFT</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">DRAW.IO</span>
             </div>
+            <p class="text-xs text-on-surface-variant opacity-70 mt-4 leading-relaxed">
+              FigCraft: alternatif Figma open-source untuk menggambar UX flow dan layout yang sulit dijelaskan lewat prompt.
+            </p>
           </div>
           <!-- Web Dev -->
           <div class="bg-card p-8 luxury-card-border">
@@ -697,6 +910,16 @@
                 class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">CSS</span>
               <span
                 class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">JAVASCRIPT</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PHP</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">CODEIGNITER</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">MYSQL</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">TAILWIND CSS</span>
+              <span
+                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">BOOTSTRAP</span>
             </div>
           </div>
           <!-- Tools -->
@@ -704,17 +927,54 @@
             <h3 class="font-label-caps text-label-caps text-primary mb-6">
               TOOLS
             </h3>
-            <div class="flex flex-wrap gap-3">
-              <span
-                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB</span>
-              <span
-                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PWA</span>
-              <span
-                class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LOCALSTORAGE</span>
+            <div>
+              <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">PENGEMBANGAN &amp; DEPLOY</p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB ACTIONS</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">GITHUB PAGES</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">CAPACITOR</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PWA</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">INDEXEDDB</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LOCALSTORAGE</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">LARAGON</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">PHPMYADMIN</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">INFINITYFREE</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-white/5">EXCHANGERATE-API</span>
+              </div>
+            </div>
+            <div class="mt-6">
+              <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">AI AGENTS</p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">OPENCODE</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">ANTIGRAVITY CLI</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GEMINI CLI</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">QWEN CODE</span>
+              </div>
+            </div>
+            <div class="mt-6">
+              <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">AI LLM</p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CLAUDE</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CHATGPT</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">DEEPSEEK</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GEMINI</span>
+              </div>
+              <p class="text-xs text-on-surface-variant opacity-70 mt-3 leading-relaxed">
+                Dipakai merancang prompt sebelum dijalankan di AI agents. Claude untuk proyek kompleks, ChatGPT untuk proyek menengah, DeepSeek untuk proyek kecil, Gemini untuk riset informasi, logo, dan aset gambar web.
+              </p>
+            </div>
+            <div class="mt-6">
+              <p class="text-[10px] tracking-widest text-on-surface-variant opacity-60 mb-3 uppercase">AI DESAIN</p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">CANVA AI</span>
+                <span class="px-4 py-2 bg-surface text-on-surface-variant font-label-caps text-[10px] tracking-widest border border-primary/30">GOOGLE STITCH</span>
+              </div>
             </div>
           </div>
-          <!-- Education Timeline -->
-          <div class="md:col-span-2 pt-12">
+        </div>
+        <!-- Education Timeline -->
+        <div class="lg:col-start-1 lg:col-span-5 lg:row-start-2 reveal pt-0 mt-0">
             <h2 class="font-headline-md text-headline-md text-on-surface mb-12">
               Pendidikan
             </h2>
@@ -746,7 +1006,6 @@
                 </p>
               </div>
             </div>
-          </div>
         </div>
       </div>
     </section>
@@ -812,30 +1071,48 @@
       </div>
     </section>
     <!-- Projects Section -->
-    <section class="py-section-gap-mobile md:py-section-gap-desktop border-t border-white/5" id="projects">
+    <section class="py-12 md:py-section-gap-desktop border-t border-white/5" id="projects">
       <h2
-        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-12 text-center">
+        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6 md:mb-12 text-center">
         Proyek Terpilih
       </h2>
-      <p class="font-label-caps text-label-caps text-primary text-center mb-8">
-        Proyek Terpilih
-      </p>
       <div class="deck-carousel reveal" data-deck role="region" aria-roledescription="carousel"
         aria-label="Proyek unggulan">
-        <div class="deck-stage" data-deck-stage tabindex="0" aria-label="Proyek unggulan">
+        <div class="deck-stage" data-deck-stage data-deck-flip tabindex="0" aria-label="Proyek unggulan">
           <!-- Project: SWUM -->
           <div
-            class="deck-card flex flex-col lg:flex-row items-center gap-12 lg:gap-24 bg-card p-8 md:p-10 luxury-card-border">
-          <div class="w-full lg:w-1/2 flex justify-center group">
-            <div class="w-full max-w-[280px] luxury-card-border overflow-hidden rounded-xl">
-              <img class="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+            class="deck-card flex flex-col lg:flex-row items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar aplikasi Android SWUM di HP" src="images/proyek/Screenshot_swum.jpg" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_swum.jpg" data-zoom-alt="SWUM" aria-label="Perbesar gambar SWUM">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">SWUM</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:flex w-full lg:w-1/2 justify-center group">
+            <div class="relative w-full max-w-[200px] md:max-w-[220px] h-[240px] md:h-[380px] luxury-card-border overflow-hidden rounded-xl">
+              <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                style="-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);"
                 alt="Tangkapan layar aplikasi Android SWUM di HP"
-                src="images/proyek/Screenshot_swum.jpg" loading="lazy" />
+                src="images/proyek/Screenshot_swum.jpg" data-zoom-desktop="SWUM" loading="lazy" />
+              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_swum.jpg" data-zoom-alt="SWUM" aria-label="Perbesar gambar SWUM">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+              </button>
             </div>
           </div>
           <div class="w-full lg:w-1/2">
-            <div class="flex items-center gap-4 mb-6">
-              <img class="w-14 h-14 rounded-2xl" alt="Ikon aplikasi SWUM" src="images/proyek/swum-icon.png"
+            <div class="flex items-center gap-4 mb-3 md:mb-4">
+              <img class="w-12 h-12 rounded-2xl" alt="Ikon aplikasi SWUM" src="images/proyek/swum-icon.png"
                 loading="lazy" />
               <div class="flex flex-wrap gap-2">
                 <span
@@ -846,48 +1123,75 @@
                   class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">OFFLINE</span>
               </div>
             </div>
-            <h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-1">
               SWUM
             </h3>
-            <p class="font-label-caps text-label-caps text-primary mb-6">
+            <p class="font-label-caps text-label-caps text-primary mb-3 md:mb-4">
               Save with u money
             </p>
-            <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Aplikasi Android untuk menjaga pengeluaran harian tetap dalam
               batas. Anggaran harian direset otomatis tiap 24 jam, dilengkapi
               riwayat tantangan yang berhasil atau gagal. Data tersimpan lokal,
               bisa offline, dan bisa disimpan atau dimuat lewat file JSON.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Anggaran harian</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Batas pengeluaran</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Riwayat tantangan</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Save/Load JSON</span>
+            <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Anggaran harian</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Batas pengeluaran</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Riwayat tantangan</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Save/Load JSON</span>
             </div>
-            <a class="inline-flex items-center gap-3 font-label-caps text-label-caps text-primary border border-primary px-6 py-3 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://github.com/louishasashi-dev/survive-with-u-money-app/releases/latest/download/swum.apk"
               target="_blank" rel="noopener noreferrer">
               DOWNLOAD APK
               <span class="material-symbols-outlined">north_east</span>
             </a>
-            <p class="text-xs md:text-sm text-on-surface-variant opacity-70 mt-4">
+            <p class="text-xs text-on-surface-variant opacity-70 mt-2 md:mt-3">
               Aktifkan 'Instal dari sumber tidak dikenal' di Android untuk memasang APK.
             </p>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </div>
         <!-- Project: HYLIM (Flipped) -->
         <div
-          class="deck-card flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-24 bg-card p-8 md:p-10 luxury-card-border">
-          <div class="w-full lg:w-1/2 flex justify-center group">
-            <div class="w-full max-w-[280px] luxury-card-border overflow-hidden rounded-xl">
-              <img class="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+          class="deck-card flex flex-col lg:flex-row-reverse items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar aplikasi Android HYLIM di HP" src="images/proyek/Screenshot_hylim.jpg" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_hylim.jpg" data-zoom-alt="HYLIM" aria-label="Perbesar gambar HYLIM">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">HYLIM</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:flex w-full lg:w-1/2 justify-center group">
+            <div class="relative w-full max-w-[200px] md:max-w-[220px] h-[240px] md:h-[380px] luxury-card-border overflow-hidden rounded-xl">
+              <img class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                style="-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);"
                 alt="Tangkapan layar aplikasi Android HYLIM di HP"
-                src="images/proyek/Screenshot_hylim.jpg" loading="lazy" />
+                src="images/proyek/Screenshot_hylim.jpg" data-zoom-desktop="HYLIM" loading="lazy" />
+              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/Screenshot_hylim.jpg" data-zoom-alt="HYLIM" aria-label="Perbesar gambar HYLIM">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+              </button>
             </div>
           </div>
           <div class="w-full lg:w-1/2">
-            <div class="flex items-center gap-4 mb-6">
-              <img class="w-14 h-14 rounded-2xl" alt="Ikon aplikasi HYLIM" src="images/proyek/hylim-icon.png"
+            <div class="flex items-center gap-4 mb-3 md:mb-4">
+              <img class="w-12 h-12 rounded-2xl" alt="Ikon aplikasi HYLIM" src="images/proyek/hylim-icon.png"
                 loading="lazy" />
               <div class="flex flex-wrap gap-2">
                 <span
@@ -898,51 +1202,73 @@
                   class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">OFFLINE</span>
               </div>
             </div>
-            <h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-1">
               HYLIM
             </h3>
-            <p class="font-label-caps text-label-caps text-primary mb-6">
+            <p class="font-label-caps text-label-caps text-primary mb-3 md:mb-4">
               Help your life in money
             </p>
-            <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Aplikasi Android pengelola keuangan pribadi yang lengkap, dari
               transaksi, tabungan, dan hutang/piutang sampai simulasi alokasi.
               Total aset bisa diekspor sebagai gambar dan laporan sebagai PDF.
               Data tersimpan lokal dan bisa dipakai offline.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Transaksi</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Tabungan</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Hutang/Piutang</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Rencana keuangan</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Simulasi alokasi</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Kesehatan keuangan</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Total aset (gambar)</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Laporan (PDF)</span>
+            <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Transaksi</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Tabungan</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Hutang/Piutang</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Laporan (PDF)</span>
             </div>
-            <a class="inline-flex items-center gap-3 font-label-caps text-label-caps text-primary border border-primary px-6 py-3 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
+            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://github.com/louishasashi-dev/moneymanagement-capacitor/releases/latest/download/hylim.apk"
               target="_blank" rel="noopener noreferrer">
               DOWNLOAD APK
               <span class="material-symbols-outlined">north_east</span>
             </a>
-            <p class="text-xs md:text-sm text-on-surface-variant opacity-70 mt-4">
+            <p class="text-xs text-on-surface-variant opacity-70 mt-2 md:mt-3">
               Aktifkan 'Instal dari sumber tidak dikenal' di Android untuk memasang APK.
             </p>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </div>
         <!-- Project: Flobiz Apparel -->
         <div
-          class="deck-card flex flex-col lg:flex-row items-center gap-12 lg:gap-24 bg-card p-8 md:p-10 luxury-card-border">
-          <div class="w-full lg:w-1/2 luxury-card-border overflow-hidden group">
-            <div class="aspect-video bg-surface-container relative">
+          class="deck-card flex flex-col lg:flex-row items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar katalog toko Flobiz Apparel" src="images/proyek/personal-project/flobiz-katalog.jpeg" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-alt="Flobiz Apparel" aria-label="Perbesar gambar Flobiz Apparel">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">Flobiz Apparel</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:block w-full lg:w-1/2 luxury-card-border overflow-hidden group">
+            <div class="aspect-[2/1] md:aspect-video bg-surface-container relative">
               <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 alt="Tangkapan layar katalog toko Flobiz Apparel"
-                src="images/proyek/personal-project/flobiz-katalog.jpeg" loading="lazy" />
+                src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-desktop="Flobiz Apparel" loading="lazy" />
+              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/personal-project/flobiz-katalog.jpeg" data-zoom-alt="Flobiz Apparel" aria-label="Perbesar gambar Flobiz Apparel">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+              </button>
             </div>
           </div>
           <div class="w-full lg:w-1/2">
-            <div class="flex flex-wrap gap-2 mb-6">
+            <div class="flex flex-wrap gap-2 mb-3 md:mb-4">
               <span
                 class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">PHP</span>
               <span
@@ -952,10 +1278,10 @@
               <span
                 class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">MINI ERP</span>
             </div>
-            <h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-6">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
               Flobiz Apparel
             </h3>
-            <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Mini ERP untuk toko pakaian pria yang menyatukan etalase online
               dan operasional toko dalam satu sistem. Pelanggan bisa belanja
               dengan ongkir per wilayah dan poin member, sementara tim toko
@@ -963,57 +1289,85 @@
               lewat panel dengan peran admin, manajer, kasir, dan gudang.
               Dibangun dengan CodeIgniter 3 dan MySQL.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Katalog online</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Kasir</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Stok gudang</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Ongkir per wilayah</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Poin member</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Retur &amp; refund</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Laporan</span>
-              <span class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-on-surface-variant">Multi-peran</span>
+            <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Katalog online</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Kasir</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Stok gudang</span>
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-xs text-on-surface-variant">Laporan</span>
             </div>
-            <a class="inline-flex items-center gap-3 font-label-caps text-label-caps text-primary gold-underline"
+            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://flobiz-apparel.gt.tc/" target="_blank" rel="noopener noreferrer">
               VIEW
               <span class="material-symbols-outlined">north_east</span>
             </a>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </div>
         <!-- Project 2: OmniConverter (Flipped) -->
         <div
-          class="deck-card flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-24 bg-card p-8 md:p-10 luxury-card-border">
-          <div class="w-full lg:w-1/2 luxury-card-border overflow-hidden group">
-            <div class="aspect-video bg-surface-container relative">
+          class="deck-card flex flex-col lg:flex-row-reverse items-center gap-4 md:gap-6 lg:gap-12 bg-card p-5 md:p-8 luxury-card-border">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" alt="Tangkapan layar antarmuka konverter mata uang real-time OmniConverter yang menampilkan kurs USD ke IDR dari ExchangeRate-API" src="images/proyek/omniconverter.png" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/omniconverter.png" data-zoom-alt="OmniConverter" aria-label="Perbesar gambar OmniConverter">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">OmniConverter</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:block w-full lg:w-1/2 luxury-card-border overflow-hidden group">
+            <div class="aspect-[2/1] md:aspect-video bg-surface-container relative">
               <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 alt="Tangkapan layar antarmuka konverter mata uang real-time OmniConverter yang menampilkan kurs USD ke IDR dari ExchangeRate-API"
-                src="images/proyek/omniconverter.png" />
+                src="images/proyek/omniconverter.png" data-zoom-desktop="OmniConverter" />
+              <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/omniconverter.png" data-zoom-alt="OmniConverter" aria-label="Perbesar gambar OmniConverter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+              </button>
             </div>
           </div>
           <div class="w-full lg:w-1/2">
-            <div class="flex gap-2 mb-6">
+            <div class="flex gap-2 mb-3 md:mb-4">
               <span
                 class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">API</span>
               <span
                 class="px-3 py-1 bg-white/5 border border-white/10 font-label-caps text-[10px] text-primary">JS</span>
             </div>
-            <h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-6">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
               OmniConverter
             </h3>
-            <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Konverter mata uang real-time dengan desain neon futuristik.
               Menggunakan data kurs live dari ExchangeRate-API untuk
               memberikan akurasi transaksi global yang instan.
             </p>
-            <a class="inline-flex items-center gap-3 font-label-caps text-label-caps text-primary gold-underline"
+            <a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://louishasashi-dev.github.io/OmniConverter/" target="_blank">
               VIEW
               <span class="material-symbols-outlined">north_east</span>
             </a>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </div>
         </div>
-        <div class="mt-8 flex items-center justify-center gap-6">
+        <div class="mt-4 md:mt-8 flex items-center justify-center gap-6">
           <button type="button"
             class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-prev aria-label="Proyek sebelumnya">
@@ -1124,88 +1478,166 @@
       </h2>
       <div class="deck-carousel reveal" data-deck role="region" aria-roledescription="carousel"
         aria-label="Proyek komersial">
-        <div class="deck-stage" data-deck-stage tabindex="0" aria-label="Proyek komersial">
-          <article class="deck-card commercial-card group flex h-full flex-col">
-          <div class="commercial-thumb aspect-video">
+        <div class="deck-stage" data-deck-stage data-deck-flip tabindex="0" aria-label="Proyek komersial">
+          <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/andrastore16.png" data-zoom-alt="Andrastore16" aria-label="Perbesar gambar Andrastore16">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">Andrastore16</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
             <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview" />
+              src="images/proyek/proyekbaru/andrastore16.png" alt="Andrastore16 project preview" data-zoom-desktop="Andrastore16" />
+            <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/andrastore16.png" data-zoom-alt="Andrastore16" aria-label="Perbesar gambar Andrastore16">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+            </button>
           </div>
-          <div class="flex flex-1 flex-col p-8 md:p-10">
-            <h3 class="font-headline-md text-headline-md text-on-surface mb-4">
+          <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
               Andrastore16
             </h3>
-            <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Membangun landing page promosi dan katalog produk untuk meningkatkan kepercayaan calon pelanggan.
               Dilengkapi dengan integrasi Google Maps secara real-time (termasuk sinkronisasi waktu ulasan via
               JavaScript), galeri hasil kerja, serta tombol CTA langsung ke WhatsApp, Instagram, Facebook, dan TikTok.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
+            <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
               <span class="tech-badge">HTML</span>
               <span class="tech-badge">CSS</span>
               <span class="tech-badge">Vanilla JS</span>
             </div>
-            <a class="mt-auto inline-flex items-center gap-3 font-label-caps text-label-caps text-primary gold-underline"
+            <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://andrastore16.gt.tc/" target="_blank" rel="noopener noreferrer">
               View Project
               <span class="material-symbols-outlined">north_east</span>
             </a>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </article>
-        <article class="deck-card commercial-card group flex h-full flex-col">
-          <div class="commercial-thumb aspect-video">
+        <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/garasiaqiqah.png" data-zoom-alt="Garasi Aqiqah" aria-label="Perbesar gambar Garasi Aqiqah">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">Garasi Aqiqah</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
             <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview" />
+              src="images/proyek/proyekbaru/garasiaqiqah.png" alt="Garasi Aqiqah project preview" data-zoom-desktop="Garasi Aqiqah" />
+            <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/garasiaqiqah.png" data-zoom-alt="Garasi Aqiqah" aria-label="Perbesar gambar Garasi Aqiqah">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+            </button>
           </div>
-          <div class="flex flex-1 flex-col p-8 md:p-10">
-            <h3 class="font-headline-md text-headline-md text-on-surface mb-4">
+          <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
               Garasi Aqiqah
             </h3>
-            <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Melakukan redesign total website lama dari WordPress ke custom code yang lebih ringan dan cepat. Berfokus
               pada penyajian informasi yang autentik dan transparan, dilengkapi dengan dokumentasi YouTube, integrasi
               ulasan Google Maps (dengan logika sinkronisasi waktu via JavaScript), dan direct-link ke setiap ulasan
               pelanggan.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
+            <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
               <span class="tech-badge">HTML</span>
               <span class="tech-badge">CSS</span>
               <span class="tech-badge">Vanilla JS</span>
               <span class="tech-badge">External Libraries</span>
             </div>
-            <a class="mt-auto inline-flex items-center gap-3 font-label-caps text-label-caps text-primary gold-underline"
+            <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://www.garasiaqiqah.com/" target="_blank" rel="noopener noreferrer">
               View Project
               <span class="material-symbols-outlined">north_east</span>
             </a>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </article>
-        <article class="deck-card commercial-card group flex h-full flex-col">
-          <div class="commercial-thumb aspect-video">
+        <article class="deck-card commercial-card group flex h-full flex-col md:flex-row">
+          <div class="deck-flip-inner md:contents">
+            <div class="deck-front md:hidden flex flex-col justify-between p-5 bg-card luxury-card-border">
+              <div class="relative">
+                <img class="w-full h-[260px] object-cover object-top rounded" src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview" loading="lazy" />
+                <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" data-zoom-alt="Naura Aqiqah &amp; Catering" aria-label="Perbesar gambar Naura Aqiqah &amp; Catering">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+                </button>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-on-surface mt-3">Naura Aqiqah &amp; Catering</h3>
+                <p class="text-xs text-on-surface-variant opacity-70 mt-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">touch_app</span>
+                  Sentuh untuk melihat detail
+                </p>
+              </div>
+            </div>
+            <div class="deck-back md:contents flex flex-col justify-between p-5 bg-card luxury-card-border">
+          <div class="hidden md:block relative commercial-thumb aspect-[2/1] md:aspect-auto md:w-1/2">
             <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview" />
+              src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" alt="Naura Aqiqah project preview" data-zoom-desktop="Naura Aqiqah &amp; Catering" />
+            <button type="button" class="img-zoom-btn" data-zoom-src="images/proyek/proyekbaru/nauraaqiqah-hero.jpeg" data-zoom-alt="Naura Aqiqah &amp; Catering" aria-label="Perbesar gambar Naura Aqiqah &amp; Catering">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg><span class="img-zoom-label hidden md:inline-block font-label-caps text-[10px] tracking-widest">PERBESAR</span>
+            </button>
           </div>
-          <div class="flex flex-1 flex-col p-8 md:p-10">
-            <h3 class="font-headline-md text-headline-md text-on-surface mb-4">
+          <div class="flex flex-1 flex-col justify-center p-0 md:p-8 md:w-1/2">
+            <h3 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface mb-3 md:mb-4">
               Naura Aqiqah &amp; Catering
             </h3>
-            <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+            <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-5 leading-relaxed">
               Redesign dan rebuild website dari WordPress yang berat menjadi landing page statis yang ringan dan cepat,
               dengan informasi terbaru dari owner. Dibangun dengan pendekatan yang sama seperti Garasi Aqiqah.
             </p>
-            <div class="flex flex-wrap gap-2 mb-8">
+            <div class="flex flex-wrap gap-1.5 mb-4 md:mb-5">
               <span class="tech-badge">HTML</span>
               <span class="tech-badge">CSS</span>
               <span class="tech-badge">Vanilla JS</span>
             </div>
-            <a class="mt-auto inline-flex items-center gap-3 font-label-caps text-label-caps text-primary gold-underline"
+            <a class="mt-auto inline-flex items-center gap-2 self-start font-label-caps text-label-caps text-primary border border-primary px-4 py-2 md:px-5 md:py-2.5 hover:bg-primary hover:text-inverse-on-surface transition-all duration-300"
               href="https://nauraaqiqah.com/" target="_blank" rel="noopener noreferrer">
               View Project
               <span class="material-symbols-outlined">north_east</span>
             </a>
+            <p class="md:hidden text-xs text-on-surface-variant opacity-70 mt-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">touch_app</span>
+              Sentuh untuk kembali
+            </p>
+          </div>
+            </div>
           </div>
         </article>
         </div>
-        <div class="mt-8 flex items-center justify-center gap-6">
+        <div class="mt-4 md:mt-8 flex items-center justify-center gap-6">
           <button type="button"
             class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             data-deck-prev aria-label="Proyek sebelumnya">
@@ -1228,48 +1660,72 @@
       </h2>
       <div class="masonry-grid reveal">
         <!-- Large Highlight -->
-        <div class="masonry-item-large group overflow-hidden luxury-card-border">
+        <div class="masonry-item-large group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/2.jpg"
+          data-zoom-alt="Sertifikat Praktek Kerja Lapangan dari Puskesmas Mauk Kabupaten Tangerang untuk Louis Hasashi Halim periode September hingga November 2022 dengan nilai Amat Baik">
           <img class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
             alt="Sertifikat Praktek Kerja Lapangan dari Puskesmas Mauk Kabupaten Tangerang untuk Louis Hasashi Halim periode September hingga November 2022 dengan nilai Amat Baik"
             src="images/sertifikat/2.jpg" />
-          <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+          <div class="absolute bottom-0 left-0 right-0 p-3 md:p-6 bg-gradient-to-t from-black/80 to-transparent">
             <p class="font-label-caps text-label-caps text-primary">
               SERTIFIKAT UNGGULAN
             </p>
           </div>
         </div>
         <!-- Small items -->
-        <div class="group overflow-hidden luxury-card-border">
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/1.jpg"
+          data-zoom-alt="Piagam Penghargaan Juara Ke-3 Jurusan AKL Semester Ganjil 2021/2022 dari SMK Teknologi Pilar Bangsa untuk Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Piagam Penghargaan Juara Ke-3 Jurusan AKL Semester Ganjil 2021/2022 dari SMK Teknologi Pilar Bangsa untuk Louis Hasashi Halim"
             src="images/sertifikat/1.jpg" />
         </div>
-        <div class="group overflow-hidden luxury-card-border">
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/3.jpg"
+          data-zoom-alt="Sertifikat dan Daftar Nilai Prakerin Tahun Pelajaran 2022/2023 di UPT Puskesmas Mauk dari SMK Teknologi Pilar Bangsa Sepatan untuk Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat dan Daftar Nilai Prakerin Tahun Pelajaran 2022/2023 di UPT Puskesmas Mauk dari SMK Teknologi Pilar Bangsa Sepatan untuk Louis Hasashi Halim"
             src="images/sertifikat/3.jpg" />
         </div>
-        <div class="group overflow-hidden luxury-card-border">
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/4.jpg"
+          data-zoom-alt="Sertifikat Seminar Character Building Six Value Global dari Global Institute tanggal 26 Juli 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat Seminar Character Building Six Value Global dari Global Institute tanggal 26 Juli 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/4.jpg" />
         </div>
-        <div class="group overflow-hidden luxury-card-border">
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/5.jpg"
+          data-zoom-alt="Sertifikat Seminar Basic Public Speaking dari Global Institute tanggal 27 Juli 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat Seminar Basic Public Speaking dari Global Institute tanggal 27 Juli 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/5.jpg" />
         </div>
-        <div class="group overflow-hidden luxury-card-border">
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/6.jpg"
+          data-zoom-alt="Sertifikat Seminar Sharing Experience Career Industri dari Global Institute tanggal 14 Agustus 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat Seminar Sharing Experience Career Industri dari Global Institute tanggal 14 Agustus 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/6.jpg" />
         </div>
-        <div class="group overflow-hidden luxury-card-border">
+        <div class="group relative overflow-hidden luxury-card-border cursor-zoom-in"
+          role="button" tabindex="0" aria-label="Perbesar sertifikat"
+          data-zoom-src="images/sertifikat/LOUIS%20HASASHI%20HALIM.png"
+          data-zoom-alt="Sertifikat peserta PKKMB 2024 Institut Teknologi dan Bisnis Bina Sarana Global tanggal 7-8 September 2024 atas nama Louis Hasashi Halim">
           <img class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
             alt="Sertifikat peserta PKKMB 2024 Institut Teknologi dan Bisnis Bina Sarana Global tanggal 7-8 September 2024 atas nama Louis Hasashi Halim"
             src="images/sertifikat/LOUIS HASASHI HALIM.png" />
         </div>
       </div>
+      <p class="md:hidden text-xs text-on-surface-variant opacity-60 text-center mt-4">
+        Ketuk sertifikat untuk memperbesar
+      </p>
       <p class="text-center font-label-caps text-[10px] text-on-surface-variant/40 mt-12 tracking-[0.4em]">
         1 UNGGULAN + 6 PENDUKUNG
       </p>
@@ -1520,6 +1976,65 @@
       let active = 0;
       let pointerStart = null;
       let suppressClick = false;
+      const mobileMediaQuery = window.matchMedia("(max-width: 767px)");
+      const isFlipMode = stage.hasAttribute("data-deck-flip");
+
+      const syncHeight = () => {
+        if (isFlipMode) {
+          stage.style.removeProperty("height");
+          return;
+        }
+        if (mobileMediaQuery.matches) {
+          const activeCard = cards[active];
+          if (activeCard) {
+            stage.style.height = `${activeCard.offsetHeight}px`;
+          }
+        } else {
+          stage.style.removeProperty("height");
+        }
+      };
+
+      const resizeObserver = !isFlipMode && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => syncHeight())
+        : null;
+
+      const syncFlipState = (card, isActive) => {
+        if (!isFlipMode) return;
+        const front = card.querySelector(".deck-front");
+        const back = card.querySelector(".deck-back");
+        if (!front || !back) return;
+
+        if (!mobileMediaQuery.matches) {
+          card.classList.remove("is-flipped");
+          front.removeAttribute("tabindex");
+          front.removeAttribute("role");
+          front.removeAttribute("aria-expanded");
+          front.setAttribute("aria-hidden", "true");
+          back.removeAttribute("aria-hidden");
+          return;
+        }
+
+        const isFlipped = isActive && card.classList.contains("is-flipped");
+        front.setAttribute("role", "button");
+        front.setAttribute("aria-expanded", String(isFlipped));
+        front.tabIndex = isActive && !isFlipped ? 0 : -1;
+        front.setAttribute("aria-hidden", !isActive || isFlipped ? "true" : "false");
+        back.setAttribute("aria-hidden", !isActive || !isFlipped ? "true" : "false");
+
+        back.querySelectorAll("a, button").forEach((el) => {
+          el.tabIndex = isActive && isFlipped ? 0 : -1;
+        });
+        const frontZoomBtn = front.querySelector(".img-zoom-btn");
+        if (frontZoomBtn) {
+          frontZoomBtn.tabIndex = isActive && !isFlipped ? 0 : -1;
+          frontZoomBtn.setAttribute("aria-hidden", !isActive || isFlipped ? "true" : "false");
+        }
+      };
+
+      const resetAllFlips = () => {
+        if (!isFlipMode) return;
+        cards.forEach((card) => card.classList.remove("is-flipped"));
+      };
 
       const setCardState = (card, offset, isActive) => {
         const wide = deckMediaQuery.matches;
@@ -1545,6 +2060,7 @@
         card.querySelectorAll("a, button").forEach((el) => {
           el.tabIndex = isActive ? 0 : -1;
         });
+        syncFlipState(card, isActive);
       };
 
       const render = () => {
@@ -1561,9 +2077,15 @@
             dot.removeAttribute("aria-current");
           }
         });
+        if (resizeObserver) {
+          resizeObserver.disconnect();
+          if (cards[active]) resizeObserver.observe(cards[active]);
+        }
+        syncHeight();
       };
 
       const setActive = (index) => {
+        resetAllFlips();
         active = (index + total) % total;
         render();
       };
@@ -1579,8 +2101,34 @@
       });
 
       cards.forEach((card, index) => {
-        card.addEventListener("click", () => {
-          if (card.dataset.offset !== "0") setActive(index);
+        let tapStart = null;
+        card.addEventListener("pointerdown", (event) => {
+          tapStart = { x: event.clientX, y: event.clientY };
+        });
+        card.addEventListener("click", (event) => {
+          if (card.dataset.offset !== "0") {
+            setActive(index);
+            return;
+          }
+          if (!isFlipMode || !mobileMediaQuery.matches) return;
+          if (tapStart) {
+            const dx = Math.abs(event.clientX - tapStart.x);
+            const dy = Math.abs(event.clientY - tapStart.y);
+            tapStart = null;
+            if (dx > 10 || dy > 10) return;
+          }
+          if (event.target.closest("a, button")) return;
+          card.classList.toggle("is-flipped");
+          syncFlipState(card, true);
+        });
+        const front = card.querySelector(".deck-front");
+        front?.addEventListener("keydown", (event) => {
+          if (!isFlipMode || !mobileMediaQuery.matches || card.dataset.offset !== "0") return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            card.classList.toggle("is-flipped");
+            syncFlipState(card, true);
+          }
         });
       });
 
@@ -1588,6 +2136,7 @@
       nextButton?.addEventListener("click", () => setActive(active + 1));
 
       stage.addEventListener("pointerdown", (event) => {
+        if (event.target.closest(".img-zoom-btn")) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
         suppressClick = false;
         pointerStart = { x: event.clientX, y: event.clientY };
@@ -1615,6 +2164,7 @@
       });
 
       stage.addEventListener("keydown", (event) => {
+        if (document.getElementById("img-lightbox")?.classList.contains("is-open")) return;
         if (event.key === "ArrowLeft") {
           event.preventDefault();
           setActive(active - 1);
@@ -1625,11 +2175,164 @@
       });
 
       deckMediaQuery.addEventListener("change", render);
+      mobileMediaQuery.addEventListener("change", () => {
+        resetAllFlips();
+        render();
+      });
+      window.addEventListener("resize", syncHeight);
+      window.addEventListener("orientationchange", syncHeight);
+      cards.forEach((card) => {
+        card.querySelectorAll("img").forEach((img) => {
+          if (!img.complete) {
+            img.addEventListener("load", syncHeight, { once: true });
+          }
+        });
+      });
 
       render();
     };
 
     document.querySelectorAll("[data-deck-stage]").forEach(initDeckCarousel);
+
+    // Global Image Lightbox
+    (() => {
+      const lightbox = document.createElement("div");
+      lightbox.id = "img-lightbox";
+      lightbox.className = "fixed inset-0 z-[1000] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 opacity-0 pointer-events-none";
+      lightbox.style.padding = "max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left))";
+      lightbox.setAttribute("role", "dialog");
+      lightbox.setAttribute("aria-modal", "true");
+      lightbox.setAttribute("aria-label", "Pratinjau gambar");
+      lightbox.innerHTML = `
+        <button type="button" id="lightbox-close" aria-label="Tutup pratinjau"
+          class="fixed top-4 right-4 z-[1001] min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-black/45 backdrop-blur-md text-white border border-white/25 shadow-lg hover:bg-primary hover:border-primary hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-all duration-200 motion-reduce:transition-none motion-reduce:hover:scale-100">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="flex flex-col items-center justify-center max-w-full max-h-full">
+          <img class="lightbox-img rounded shadow-2xl opacity-0" alt="" />
+          <p id="lightbox-caption" class="text-sm text-white/70 mt-3 text-center"></p>
+        </div>
+      `;
+      document.body.appendChild(lightbox);
+
+      const closeBtn = lightbox.querySelector("#lightbox-close");
+      const imgEl = lightbox.querySelector(".lightbox-img");
+      const captionEl = lightbox.querySelector("#lightbox-caption");
+      let lastTrigger = null;
+      let prevOverflow = "";
+      let touchStartY = null;
+
+      const closeLightbox = () => {
+        if (!lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open", "opacity-100", "pointer-events-auto");
+        lightbox.classList.add("opacity-0", "pointer-events-none");
+        document.body.style.overflow = prevOverflow;
+        setTimeout(() => {
+          if (!lightbox.classList.contains("is-open")) {
+            lightbox.classList.add("hidden");
+            lightbox.classList.remove("flex");
+            imgEl.removeAttribute("src");
+          }
+        }, 200);
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+        lastTrigger = null;
+      };
+
+      const openLightbox = (src, alt, trigger) => {
+        if (!src) return;
+        lastTrigger = trigger || document.activeElement;
+        prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        imgEl.classList.add("opacity-0");
+        imgEl.alt = alt || "";
+        captionEl.textContent = alt || "";
+
+        lightbox.classList.remove("hidden", "opacity-0", "pointer-events-none");
+        lightbox.classList.add("flex", "is-open");
+        requestAnimationFrame(() => {
+          lightbox.classList.add("opacity-100", "pointer-events-auto");
+        });
+
+        imgEl.onload = () => {
+          imgEl.classList.remove("opacity-0");
+        };
+        imgEl.onerror = () => {
+          closeLightbox();
+        };
+        imgEl.src = src;
+        closeBtn.focus();
+      };
+
+      document.addEventListener("click", (event) => {
+        const zoomTrigger = event.target.closest(".img-zoom-btn, [data-zoom-src]");
+        if (zoomTrigger) {
+          const card = zoomTrigger.closest(".deck-card");
+          if (card && card.dataset.offset !== "0") return;
+          event.stopPropagation();
+          openLightbox(zoomTrigger.dataset.zoomSrc, zoomTrigger.dataset.zoomAlt, zoomTrigger);
+          return;
+        }
+
+        if (window.matchMedia("(min-width: 768px)").matches) {
+          const desktopImg = event.target.closest("img[data-zoom-desktop]");
+          if (desktopImg) {
+            const card = desktopImg.closest(".deck-card");
+            if (card && card.dataset.offset !== "0") return;
+            openLightbox(desktopImg.getAttribute("src"), desktopImg.dataset.zoomDesktop || desktopImg.alt, desktopImg);
+          }
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (lightbox.classList.contains("is-open")) return;
+        const zoomCard = event.target.closest("[data-zoom-src]:not(.img-zoom-btn)");
+        if (zoomCard && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openLightbox(zoomCard.dataset.zoomSrc, zoomCard.dataset.zoomAlt, zoomCard);
+        }
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox || event.target === lightbox.firstElementChild?.nextElementSibling) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeLightbox();
+        } else if (event.key === "Tab") {
+          event.preventDefault();
+          closeBtn.focus();
+        }
+      });
+
+      lightbox.addEventListener("touchstart", (event) => {
+        if (event.touches.length === 1) {
+          touchStartY = event.touches[0].clientY;
+        } else {
+          touchStartY = null;
+        }
+      }, { passive: true });
+
+      lightbox.addEventListener("touchend", (event) => {
+        if (touchStartY === null || event.changedTouches.length !== 1) return;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+        touchStartY = null;
+        if (deltaY > 80) {
+          closeLightbox();
+        }
+      }, { passive: true });
+    })();
 
     // Scroll Reveal
     const reveals = document.querySelectorAll(".reveal");
